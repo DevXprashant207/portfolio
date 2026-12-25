@@ -32,27 +32,13 @@ Prashant
 
 ## When he replies
 
-Paste it into `testimonials` in `src/data/site.ts`:
+The portfolio currently has no testimonial section, so a reply stays unpublished
+until Prashant has the person's permission and adds a section that presents the
+approved wording and attribution. Keep the quote verbatim apart from agreed
+trimming. Include a rating only if the person gave one.
 
-```ts
-export const testimonials: Testimonial[] = [
-  {
-    quote: 'exactly what he wrote, unedited except for trimming',
-    name: 'Saurabh Yadav',
-    role: 'Founder, UpHomeTuition',
-    rating: 5,            // only if he actually gave one
-    source: 'WhatsApp, Aug 2026',   // optional, but it makes it checkable
-  },
-]
-```
-
-The section appears automatically once the array is non-empty, and renders
-nothing while it's empty.
-
-**Do not write this quote yourself.** A fabricated endorsement attributed to a
-real, named person is the one thing on this site that could be called fraud, and
-it is trivially disproved by asking him. Every other claim here is true, which is
-exactly why the site reads as credible.
+**Do not write or attribute a quote yourself.** Keep testimonials out of the
+published site until a genuine response is available and approved for use.
 
 Two more worth asking, once you have his:
 - Uddeshhya — whoever ran the org when you built it

@@ -10,16 +10,16 @@ export default function FinalCta() {
             id="final-cta"
             className="t-hero font-display max-w-[13ch] text-balance"
           >
-            <span className="spot-host" data-text="Let’s build something worth shipping.">
-              Let’s build something <span className="text-muted">worth shipping.</span>
+            <span className="spot-host" data-text="Let’s build something meaningful.">
+              Let’s build something <span className="text-muted">meaningful.</span>
             </span>
           </h2>
         </Reveal>
         <Reveal delay={0.08}>
           <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Cta href="#contact" cursor="start">Start a project</Cta>
-            <Cta href="#work" variant="ghost" cursor="view work">
-              See how I work
+            <Cta href="#contact" cursor="start">Get in touch</Cta>
+            <Cta href="#projects" variant="ghost" cursor="view work">
+              Explore projects
             </Cta>
           </div>
         </Reveal>

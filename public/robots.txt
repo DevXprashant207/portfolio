@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prashantthakur.dev/sitemap.xml
+Sitemap: https://prashantdev.site/sitemap.xml

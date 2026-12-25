@@ -25,24 +25,24 @@ export default function PointerFX() {
     let cy = ty
     let raf = 0
 
-    const onMove = (e: PointerEvent) => {
-      tx = e.clientX
-      ty = e.clientY
-    }
-
     const tick = () => {
-      raf = requestAnimationFrame(tick)
-      cx += (tx - cx) * 0.07
-      cy += (ty - cy) * 0.07
+      cx += (tx - cx) * 0.12
+      cy += (ty - cy) * 0.12
       root.style.setProperty('--px', `${cx.toFixed(1)}px`)
       root.style.setProperty('--py', `${cy.toFixed(1)}px`)
       root.style.setProperty('--mx', ((cx / innerWidth) * 2 - 1).toFixed(3))
       root.style.setProperty('--my', ((cy / innerHeight) * 2 - 1).toFixed(3))
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5) raf = requestAnimationFrame(tick)
+      else raf = 0
+    }
+
+    const onMove = (e: PointerEvent) => {
+      tx = e.clientX
+      ty = e.clientY
+      if (!raf) raf = requestAnimationFrame(tick)
     }
 
     window.addEventListener('pointermove', onMove, { passive: true })
-    raf = requestAnimationFrame(tick)
-
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', onMove)

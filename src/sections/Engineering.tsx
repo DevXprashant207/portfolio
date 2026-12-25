@@ -1,25 +1,25 @@
 import { lazy, Suspense } from 'react'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
-import { engineering } from '../data/site'
+import { principles } from '../data/site'
 
 const SystemCanvas = lazy(() => import('../three/SystemCanvas'))
 
 export default function Engineering() {
   return (
-    <section id="engineering" className="section">
+    <section id="philosophy" className="section">
       <div className="shell">
         <SectionHeading
-          index="03"
+          index="04"
           eyebrow="Beyond the interface"
           title="I care about what happens behind the screen."
-          lead="The screen is the part clients see. Whether the product survives its first real week of traffic is decided somewhere else."
+          lead="Architecture, security, testing, and human oversight shape whether a useful idea becomes dependable software."
         />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <dl>
-              {engineering.map((e, i) => (
+              {principles.map((e, i) => (
                 <Reveal key={e.k} delay={i * 0.04}>
                   <div className="flex flex-col gap-1 border-t border-line py-5 sm:flex-row sm:items-baseline sm:gap-8">
                     <dt className="num w-44 shrink-0 text-[11px] tracking-[0.14em] text-bone uppercase">

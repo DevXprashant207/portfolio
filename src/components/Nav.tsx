@@ -1,16 +1,37 @@
 import { useEffect, useState } from 'react'
 import { nav, contact } from '../data/site'
-import { WhatsAppMark, whatsappHref } from './WhatsAppLink'
+import logo from '../assets/logo.png'
+import ScrollProgress from './ScrollProgress'
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('#top')
+  const [light, setLight] = useState(() => {
+    try { return localStorage.getItem('portfolio-theme') === 'light' } catch { return false }
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = light ? 'light' : 'dark'
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f5f3ee' : '#08080a')
+    try { localStorage.setItem('portfolio-theme', light ? 'light' : 'dark') } catch { /* storage may be disabled */ }
+  }, [light])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const elements = nav.map((item) => document.querySelector<HTMLElement>(item.href)).filter(Boolean) as HTMLElement[]
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0]
+      if (visible) setActive(`#${visible.target.id}`)
+    }, { rootMargin: '-18% 0px -62% 0px', threshold: [0, .15, .35, .65] })
+    elements.forEach((element) => observer.observe(element))
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -25,6 +46,7 @@ export default function Nav() {
 
   return (
     <>
+      <ScrollProgress />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:bg-accent focus:text-ink focus:px-4 focus:py-2 focus:text-sm"
@@ -33,7 +55,7 @@ export default function Nav() {
       </a>
 
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-300 ${
           scrolled || open
             ? 'bg-ink/80 backdrop-blur-xl border-b border-line'
             : 'bg-transparent border-b border-transparent'
@@ -42,28 +64,25 @@ export default function Nav() {
         <nav className="shell flex h-[68px] items-center justify-between" aria-label="Primary">
           <a
             href="#top"
-            className="font-display text-[15px] font-medium tracking-[-0.02em]"
+            className="flex items-center gap-2.5 font-display text-[15px] font-medium tracking-[-0.02em]"
             onClick={() => setOpen(false)}
           >
-            Prashant Thakur<span className="text-accent">.</span>
+            <img src={logo} width="34" height="34" alt="" className="h-[34px] w-[34px] rounded-full border border-accent/45 object-cover object-center shadow-[0_0_18px_rgba(224,169,109,.12)]" />
+            <span>Prashant Thakur<span className="text-accent">.</span></span>
           </a>
 
-          <div className="hidden items-center gap-9 md:flex">
+          <div className="hidden items-center gap-6 lg:flex">
             {nav.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-[13px] text-muted transition-colors duration-300 hover:text-bone"
+                aria-current={active === item.href ? 'location' : undefined}
+                className={`nav-link relative py-2 text-[11px] transition-colors duration-300 hover:text-bone ${active === item.href ? 'is-active text-bone' : 'text-muted'}`}
               >
                 {item.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              className="inline-flex h-9 items-center rounded-[3px] border border-line-2 px-4 text-[12.5px] font-medium transition-colors duration-300 hover:border-accent hover:text-accent"
-            >
-              Start a project
-            </a>
+            <button type="button" onClick={() => setLight((value) => !value)} aria-label={`Switch to ${light ? 'dark' : 'light'} theme`} aria-pressed={light} className="inline-flex h-8 w-8 items-center justify-center rounded border border-line text-[13px] text-muted hover:text-accent">{light ? '☾' : '☼'}</button>
           </div>
 
           <button
@@ -72,7 +91,7 @@ export default function Nav() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] md:hidden"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] lg:hidden"
           >
             <span
               className={`block h-px w-5 bg-bone transition-transform duration-300 ${
@@ -92,7 +111,7 @@ export default function Nav() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-0 z-[46] overflow-y-auto bg-ink pt-[68px] md:hidden"
+        className="fixed inset-0 z-[46] overflow-y-auto bg-ink pt-[68px] lg:hidden"
       >
         <div className="shell flex min-h-full flex-col justify-between gap-8 py-8">
           <ul>
@@ -101,7 +120,8 @@ export default function Nav() {
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-4 py-4 font-display text-[1.75rem] tracking-[-0.03em]"
+                  aria-current={active === item.href ? 'location' : undefined}
+                  className={`flex items-baseline gap-4 py-4 font-display text-[1.75rem] tracking-[-0.03em] ${active === item.href ? 'text-accent' : ''}`}
                 >
                   <span className="num text-[11px] text-muted">0{i + 1}</span>
                   {item.label}
@@ -118,24 +138,8 @@ export default function Nav() {
               {contact.availability}
             </div>
 
-            <div className="flex gap-2.5">
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="flex h-13 flex-1 items-center justify-center rounded-[3px] bg-accent py-4 text-[14px] font-medium text-ink"
-              >
-                Start a project
-              </a>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="Message on WhatsApp"
-                className="flex w-14 shrink-0 items-center justify-center rounded-[3px] border border-line-2 text-bone"
-              >
-                <WhatsAppMark className="h-5 w-5" />
-              </a>
-            </div>
+            <div className="mb-4 flex items-center justify-between"><span className="eyebrow">Theme</span><button type="button" onClick={() => setLight((value) => !value)} aria-pressed={light} className="border border-line px-3 py-2 text-xs text-bone">{light ? 'Light' : 'Dark'} · switch</button></div>
+            <a href="#contact" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center border border-accent/55 px-4 text-[12px] text-accent">Let’s talk ↗</a>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
               <a href={`mailto:${contact.email}`} className="text-[13px] text-muted">
@@ -158,14 +162,8 @@ export default function Nav() {
                 >
                   LinkedIn
                 </a>
-                <a
-                  href={contact.x}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-[13px] text-muted"
-                >
-                  X
-                </a>
+                <a href={contact.medium} target="_blank" rel="noreferrer noopener" className="text-[13px] text-muted">Medium</a>
+                <a href={contact.x} target="_blank" rel="noreferrer noopener" className="text-[13px] text-muted">X</a>
               </div>
             </div>
           </div>

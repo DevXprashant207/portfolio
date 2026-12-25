@@ -1,77 +1,16 @@
-import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
-import { stack } from '../data/site'
+import SectionHeading from '../components/SectionHeading'
+import { education, principles } from '../data/site'
 
-export default function About() {
-  return (
-    <section id="about" className="section">
-      <div className="shell">
-        <SectionHeading index="05" eyebrow="About" title="I design it, build it, and ship it." />
-
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <p className="font-display text-[clamp(1.25rem,2.2vw,1.75rem)] leading-[1.35] tracking-[-0.025em]">
-                I’m Prashant — a software developer focused on building digital products,
-                backend systems and scalable applications.
-              </p>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-muted">
-                <p>
-                  I work across the stack, from the interface someone actually uses to the
-                  systems that keep it standing up. Most of my time goes to the second half:
-                  data models, API contracts, caching, rate limiting, and the failure paths
-                  that decide whether a product is trustworthy or merely demo-ready.
-                </p>
-                <p>
-                  What I enjoy most is the part before the code — sitting with a problem long
-                  enough to know which version of it is worth solving. A clear model of the
-                  problem is what makes the build boring, and boring builds ship.
-                </p>
-                <p>
-                  I have shipped platforms that people use daily — a tutoring marketplace
-                  running in production, and the web platform for a registered NGO that
-                  handles volunteer sign-ups and generates their certificates. Alongside that
-                  I build the unglamorous infrastructure underneath: build pipelines, caching,
-                  storage, the parts nobody demos.
-                </p>
-                <p>
-                  If you are early, I can help you get to something real without painting
-                  yourself into a corner. If you already have a product, I can help make it
-                  faster, sturdier, or ready for the next order of magnitude. I work from
-                  Delhi NCR, with clients wherever they are.
-                </p>
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="lg:col-span-5">
-            <Reveal delay={0.1}>
-              <p className="eyebrow mb-6">Working with</p>
-              <dl>
-                {stack.map((g) => (
-                  <div key={g.group} className="border-t border-line py-5">
-                    <dt className="num mb-2.5 text-[10.5px] tracking-[0.16em] text-muted uppercase">
-                      {g.group}
-                    </dt>
-                    <dd className="flex flex-wrap gap-x-2 gap-y-2">
-                      {g.items.map((it) => (
-                        <span
-                          key={it}
-                          className="rounded-[2px] border border-line px-2.5 py-1 text-[12px] text-bone/85 transition-colors duration-300 hover:border-accent hover:text-accent"
-                        >
-                          {it}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
+export default function About(){
+  return <section id="about" className="section"><div className="shell">
+    <SectionHeading index="06" eyebrow="About" title="Curious about how the whole thing works." lead="The best engineering decisions connect a real human need to a system that can support it." />
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,.85fr)] lg:gap-14">
+      <Reveal><div className="relative pl-5 sm:pl-8"><span aria-hidden="true" className="absolute bottom-0 left-0 top-1 w-px bg-gradient-to-b from-accent via-accent/35 to-transparent"/><p className="font-display text-[clamp(1.45rem,2.8vw,2.35rem)] leading-[1.17] tracking-[-.045em]">I enjoy moving between the product question, the system design, and the details that make software dependable.</p><div className="mt-5 grid gap-4 text-[12px] leading-[1.85] text-muted sm:grid-cols-2"><p>My experience spans full-stack development, backend architecture, cloud infrastructure, and AI integrations. I’m currently building DevFlow AI and learning how agentic workflows can help with practical engineering work.</p><p>I’m drawn to clear interfaces, explicit system boundaries, human review at consequential steps, and verification that is part of the build rather than an afterthought.</p></div><div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4"><span className="eyebrow text-accent">Areas of focus</span><span className="text-[10px] text-muted">Software systems</span><span className="text-[10px] text-muted">Applied AI</span><span className="text-[10px] text-muted">Product engineering</span></div></div></Reveal>
+      <Reveal delay={.08}><aside className="flex flex-col border-y border-line">
+        <div className="grid grid-cols-[1fr_auto] items-end gap-4 border-b border-line py-5"><div><p className="eyebrow text-accent">Education</p><h3 className="mt-2 font-display text-[clamp(1.25rem,2vw,1.7rem)] leading-tight tracking-[-.035em]">{education.degree}</h3><p className="mt-1 text-[11px] text-muted">{education.institution}</p></div><span className="num text-[9px] text-muted">{education.dates}</span></div>
+        <div className="py-4"><p className="eyebrow mb-2">Engineering philosophy</p>{principles.map((principle,index)=><div key={principle.k} className="group grid grid-cols-[24px_104px_1fr] gap-2 border-t border-line py-2.5 sm:grid-cols-[28px_120px_1fr]"><span className="num pt-0.5 text-[8px] text-accent">0{index+1}</span><h4 className="text-[11px] font-medium">{principle.k}</h4><p className="text-[10px] leading-relaxed text-muted transition-colors group-hover:text-bone">{principle.v}</p></div>)}</div>
+      </aside></Reveal>
+    </div>
+  </div></section>
 }

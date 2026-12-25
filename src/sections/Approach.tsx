@@ -1,19 +1,19 @@
 import { lazy, Suspense } from 'react'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
-import { process, expectations } from '../data/site'
+import { process } from '../data/site'
 
 const ProcessBackdrop = lazy(() => import('../three/ProcessBackdrop'))
 
 export default function Approach() {
   return (
-    <section id="approach" className="section">
+    <section id="process" className="section">
       <div className="shell">
         <SectionHeading
-          index="04"
+          index="07"
           eyebrow="How I work"
-          title="A process built so nothing goes quiet."
-          lead="Most failed software projects do not fail technically. They fail because scope drifted, nobody said so, and everyone found out late."
+          title="From problem to production."
+          lead="A practical engineering lifecycle for software and AI systems, with verification and operational readiness built into the work."
         />
 
         {/* The six steps, drawing themselves. Its own band — never behind copy. */}
@@ -38,25 +38,6 @@ export default function Approach() {
           ))}
         </ol>
 
-        <div className="mt-24 lg:mt-32">
-          <Reveal>
-            <div className="mb-10 flex items-center gap-4">
-              <span className="hairline w-10" />
-              <span className="eyebrow">What you can expect</span>
-            </div>
-          </Reveal>
-
-          <div className="grid gap-x-14 gap-y-10 md:grid-cols-2">
-            {expectations.map((e, i) => (
-              <Reveal key={e.title} delay={(i % 2) * 0.06}>
-                <h3 className="font-display text-[1.15rem] tracking-[-0.025em]">{e.title}</h3>
-                <p className="mt-2.5 max-w-[46ch] text-[14.5px] leading-relaxed text-muted">
-                  {e.body}
-                </p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   )

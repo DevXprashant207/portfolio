@@ -1,309 +1,34 @@
 import { useState } from 'react'
 import Reveal from '../components/Reveal'
-import { contact, projectTypes, budgets } from '../data/site'
-import { WhatsAppMark, whatsappHref } from '../components/WhatsAppLink'
+import SectionHeading from '../components/SectionHeading'
+import { contact } from '../data/site'
 
-const field =
-  'w-full bg-transparent border-b border-line px-0 py-3.5 text-[15px] text-bone placeholder:text-muted/60 focus:border-accent focus:outline-none transition-colors duration-300'
+type Status='idle'|'sending'|'sent'|'error'
+const field='w-full rounded-sm border border-line bg-ink px-3.5 py-3 text-[13px] text-bone placeholder:text-muted/60 outline-none transition-[border-color,box-shadow,background-color] focus:border-accent/75 focus:bg-ink-2 focus:shadow-[0_0_0_3px_rgba(224,169,109,.08)]'
+const label='mb-1.5 block font-mono text-[9px] tracking-[.14em] text-muted'
+const socials=[['GitHub',contact.github],['LinkedIn',contact.linkedin],['Medium',contact.medium],['X',contact.x]]
 
-const label = 'eyebrow mb-1 block'
-
-type Status = 'idle' | 'sending' | 'sent' | 'error'
-
-/**
- * Submissions POST to FormSubmit, which relays them to contact.email. No server
- * to run and no API key. If the relay is down or blocked, the visitor is handed a
- * prefilled mailto instead — an enquiry must never disappear because a third party
- * had a bad day.
- */
 export default function Contact() {
-  const [status, setStatus] = useState<Status>('idle')
-  const [fallback, setFallback] = useState('')
-
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const form = e.currentTarget
-    const f = new FormData(form)
-    const get = (k: string) => String(f.get(k) ?? '').trim()
-
-    // honeypot: real people leave this empty, bots fill everything
-    if (get('_honey')) return
-
-    const summary = [
-      `Name: ${get('name')}`,
-      `Email: ${get('email')}`,
-      `Company: ${get('company') || '—'}`,
-      `Project type: ${get('type')}`,
-      `Budget: ${get('budget')}`,
-      '',
-      get('message'),
-    ].join('\n')
-
-    setFallback(
-      `mailto:${contact.email}?subject=${encodeURIComponent(
-        `New project enquiry — ${get('name')}`,
-      )}&body=${encodeURIComponent(summary)}`,
-    )
-
-    setStatus('sending')
-
-    try {
-      const res = await fetch(contact.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: get('name'),
-          email: get('email'),
-          company: get('company') || '—',
-          'project type': get('type'),
-          budget: get('budget'),
-          message: get('message'),
-          _subject: `New project enquiry — ${get('name')}`,
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      })
-      if (!res.ok) throw new Error(String(res.status))
-      setStatus('sent')
-      form.reset()
-    } catch {
-      setStatus('error')
-    }
+  const [status,setStatus]=useState<Status>('idle')
+  const [fallback,setFallback]=useState('')
+  const onSubmit=async(event:React.FormEvent<HTMLFormElement>)=>{
+    event.preventDefault();const form=event.currentTarget;const data=new FormData(form);const get=(key:string)=>String(data.get(key)||'').trim();if(get('_honey'))return
+    const body=`Name: ${get('name')}\nEmail: ${get('email')}\n\n${get('message')}`
+    setFallback(`mailto:${contact.email}?subject=${encodeURIComponent(`Portfolio enquiry — ${get('name')}`)}&body=${encodeURIComponent(body)}`);setStatus('sending')
+    try{const response=await fetch(contact.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:get('name'),email:get('email'),message:get('message'),_subject:`Portfolio enquiry — ${get('name')}`,_template:'table',_captcha:'false'})});if(!response.ok)throw new Error(String(response.status));setStatus('sent');form.reset()}catch{setStatus('error')}
   }
-
-  return (
-    <section id="contact" className="section">
-      <div className="shell">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <Reveal>
-              <div className="mb-7 flex items-center gap-4">
-                <span className="num text-[11px] tracking-[0.18em] text-accent">07</span>
-                <span className="hairline w-10" />
-                <span className="eyebrow">Contact</span>
-              </div>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 className="t-section max-w-[14ch]">Have a project in mind?</h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="t-lead mt-6">
-                Tell me what you’re building, what problem you’re solving, and where you want
-                to take it. If it isn’t a fit, I’ll say so and point you somewhere better.
-              </p>
-            </Reveal>
-
-            {/* A form is a commitment. WhatsApp is how most of this market actually opens. */}
-            <Reveal delay={0.12}>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noreferrer noopener"
-                data-cursor="message"
-                className="group mt-10 flex items-center justify-between gap-4 border border-line-2 p-5 transition-colors duration-300 hover:border-accent hover:bg-white/[0.02]"
-              >
-                <span className="flex items-center gap-3.5">
-                  <WhatsAppMark className="h-5 w-5 text-accent" />
-                  <span>
-                    <span className="block text-[15px] text-bone">Message me on WhatsApp</span>
-                    <span className="eyebrow mt-1 block">
-                      Faster than the form · {contact.phone}
-                    </span>
-                  </span>
-                </span>
-                <span
-                  aria-hidden
-                  className="text-accent transition-transform duration-300 group-hover:translate-x-1"
-                >
-                  →
-                </span>
-              </a>
-            </Reveal>
-
-            <Reveal delay={0.15}>
-              <dl className="mt-10 space-y-5">
-                <div className="border-t border-line pt-4">
-                  <dt className="eyebrow mb-1.5">Email</dt>
-                  <dd>
-                    <a
-                      href={`mailto:${contact.email}`}
-                      className="text-[15px] text-bone underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                    >
-                      {contact.email}
-                    </a>
-                  </dd>
-                </div>
-                <div className="border-t border-line pt-4">
-                  <dt className="eyebrow mb-1.5">Phone &amp; WhatsApp</dt>
-                  <dd className="flex flex-wrap items-center gap-x-5 gap-y-1">
-                    <a
-                      href={`tel:${contact.phoneHref}`}
-                      className="text-[15px] text-bone transition-colors hover:text-accent"
-                    >
-                      {contact.phone}
-                    </a>
-                    <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-2 text-[15px] text-muted transition-colors hover:text-accent"
-                    >
-                      <WhatsAppMark className="h-4 w-4" />
-                      WhatsApp
-                    </a>
-                  </dd>
-                </div>
-                <div className="border-t border-line pt-4">
-                  <dt className="eyebrow mb-1.5">Elsewhere</dt>
-                  <dd className="flex gap-6">
-                    <a
-                      href={contact.github}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="text-[15px] text-bone transition-colors hover:text-accent"
-                    >
-                      GitHub
-                    </a>
-                    <a
-                      href={contact.linkedin}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="text-[15px] text-bone transition-colors hover:text-accent"
-                    >
-                      LinkedIn
-                    </a>
-                    <a
-                      href={contact.x}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="text-[15px] text-bone transition-colors hover:text-accent"
-                    >
-                      X
-                    </a>
-                  </dd>
-                </div>
-                <div className="border-t border-line pt-4">
-                  <dt className="eyebrow mb-1.5">Response</dt>
-                  <dd className="text-[15px] text-muted">Every enquiry gets a reply within 2 working days.</dd>
-                </div>
-              </dl>
-            </Reveal>
-          </div>
-
-          <div className="lg:col-span-7">
-            <Reveal delay={0.1}>
-              <form onSubmit={onSubmit} className="grid gap-7 sm:grid-cols-2">
-                <div>
-                  <label className={label} htmlFor="name">
-                    Name *
-                  </label>
-                  <input id="name" name="name" required className={field} placeholder="Your name" />
-                </div>
-                <div>
-                  <label className={label} htmlFor="email">
-                    Email *
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    className={field}
-                    placeholder="you@company.com"
-                  />
-                </div>
-                <div>
-                  <label className={label} htmlFor="company">
-                    Company
-                  </label>
-                  <input id="company" name="company" className={field} placeholder="Optional" />
-                </div>
-                <div>
-                  <label className={label} htmlFor="type">
-                    Project type
-                  </label>
-                  <select id="type" name="type" className={`${field} appearance-none bg-[length:10px] bg-[right_2px_center] bg-no-repeat pr-8 bg-[url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="%238e8e98" stroke-width="1.2"/></svg>')]`} defaultValue={projectTypes[0]}>
-                    {projectTypes.map((t) => (
-                      <option key={t} value={t} className="bg-ink">
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="sm:col-span-2">
-                  <label className={label} htmlFor="budget">
-                    Budget range
-                  </label>
-                  <select id="budget" name="budget" className={`${field} appearance-none bg-[length:10px] bg-[right_2px_center] bg-no-repeat pr-8 bg-[url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="%238e8e98" stroke-width="1.2"/></svg>')]`} defaultValue={budgets[1]}>
-                    {budgets.map((b) => (
-                      <option key={b} value={b} className="bg-ink">
-                        {b}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="sm:col-span-2">
-                  <label className={label} htmlFor="message">
-                    What are you building? *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={4}
-                    className={`${field} resize-none`}
-                    placeholder="The problem, who it’s for, and where you are today."
-                  />
-                </div>
-
-                {/* honeypot — hidden from people, irresistible to bots */}
-                <input
-                  type="text"
-                  name="_honey"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  className="hidden"
-                />
-
-                <div className="sm:col-span-2 flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <button
-                    type="submit"
-                    disabled={status === 'sending'}
-                    data-cursor="send"
-                    className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[3px] bg-accent px-7 text-[13px] font-medium text-ink transition-colors duration-300 hover:bg-bone disabled:opacity-60"
-                  >
-                    {status === 'sending' ? 'Sending…' : 'Start a conversation'}
-                    <span aria-hidden>→</span>
-                  </button>
-
-                  <p aria-live="polite" className="text-[13px] text-muted">
-                    {status === 'sent' && (
-                      <span className="text-bone">
-                        Sent. I’ll reply within 2 working days.
-                      </span>
-                    )}
-                    {status === 'error' && (
-                      <>
-                        Something blocked the send.{' '}
-                        <a
-                          href={fallback}
-                          className="text-accent underline underline-offset-4"
-                        >
-                          Email it to me directly
-                        </a>{' '}
-                        instead.
-                      </>
-                    )}
-                    {(status === 'idle' || status === 'sending') &&
-                      'Goes straight to my inbox. No newsletter, no CRM.'}
-                  </p>
-                </div>
-              </form>
-            </Reveal>
-          </div>
-        </div>
+  return <section id="contact" className="section relative overflow-hidden">
+    <div className="shell"><SectionHeading index="07" eyebrow="Contact" title="Let’s build the next useful thing." lead="Open to engineering opportunities, thoughtful collaborations, and software problems worth solving." />
+      <div className="grid gap-5 lg:grid-cols-[minmax(300px,.8fr)_minmax(0,1.2fr)] lg:gap-8">
+        <Reveal><aside className="relative flex h-full min-h-[380px] flex-col justify-between overflow-hidden border border-line bg-ink-2 p-5 sm:p-7">
+          <svg aria-hidden="true" viewBox="0 0 440 260" className="pointer-events-none absolute right-0 top-0 h-[62%] w-[78%] text-accent"><path className="contact-flow" d="M100 36h74v48h90v54h112m-276 0h74v72h156" fill="none" stroke="currentColor" strokeOpacity=".25" strokeDasharray="3 9"/><g fill="#0d0d10" stroke="currentColor" strokeOpacity=".52"><rect x="93" y="29" width="14" height="14"/><rect x="237" y="77" width="14" height="14"/><rect x="369" y="131" width="14" height="14"/><rect x="313" y="203" width="14" height="14"/></g><path d="M369 131h12" stroke="currentColor" strokeWidth="2"/></svg>
+          <div className="relative z-10"><p className="eyebrow text-accent">Start a conversation</p><h3 className="mt-3 max-w-[12ch] font-display text-[clamp(1.8rem,3.3vw,2.6rem)] leading-[1.02] tracking-[-.055em]">Good work starts with a clear problem.</h3><p className="mt-3 max-w-[38ch] text-[12px] leading-relaxed text-muted">Tell me what you’re building, where the hard part is, or what kind of role you have in mind.</p></div>
+          <div className="relative z-10 mt-8"><a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2 border-b border-accent/50 pb-1 font-display text-[15px] text-bone transition-colors hover:text-accent">{contact.email}<span className="text-accent">↗</span></a><div className="mt-5 grid grid-cols-2 gap-2">{socials.map(([name,href])=><a key={name} href={href} target="_blank" rel="noreferrer noopener" className="group flex min-h-10 items-center justify-between border border-line px-3 text-[10px] text-muted transition-colors hover:border-accent/45 hover:text-bone"><span>{name}</span><span aria-hidden="true" className="text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span></a>)}</div></div>
+        </aside></Reveal>
+        <Reveal delay={.08}><div className="border border-line bg-ink-2 p-4 sm:p-6 lg:p-7"><div className="mb-5 flex items-center justify-between border-b border-line pb-4"><div><p className="eyebrow">Project enquiry</p><p className="mt-1 text-[10px] text-muted">Fields marked * are required.</p></div><span className="num text-[9px] text-accent">01 — 03</span></div>
+          <form onSubmit={onSubmit} className="grid gap-x-4 gap-y-4 sm:grid-cols-2"><div><label className={label} htmlFor="name">YOUR NAME *</label><input id="name" name="name" required autoComplete="name" maxLength={120} className={field} placeholder="Prashant Thakur"/></div><div><label className={label} htmlFor="email">EMAIL ADDRESS *</label><input id="email" name="email" type="email" required autoComplete="email" maxLength={254} className={field} placeholder="you@company.com"/></div><div className="sm:col-span-2"><label className={label} htmlFor="message">WHAT SHOULD WE TALK ABOUT? *</label><textarea id="message" name="message" required rows={5} maxLength={5000} className={`${field} min-h-[132px] resize-y`} placeholder="A role, a product, a technical challenge…"/></div><input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden"/><div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 sm:col-span-2"><button type="submit" disabled={status==='sending'} className="group inline-flex min-h-11 items-center gap-4 bg-accent px-5 text-[11px] font-medium text-ink transition-colors hover:bg-bone disabled:cursor-wait disabled:opacity-60">{status==='sending'?'Sending…':'Send message'}<span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></button><p aria-live="polite" className="max-w-[34ch] text-[10px] leading-relaxed text-muted">{status==='sent'?'Message sent. Thanks for reaching out.':status==='error'?<>Could not send right now. <a className="text-accent underline" href={fallback}>Open a prefilled email.</a></>:status==='sending'?'Sending your message securely…':'Your message will go directly to my inbox.'}</p></div></form>
+        </div></Reveal>
       </div>
-    </section>
-  )
+    </div>
+  </section>
 }

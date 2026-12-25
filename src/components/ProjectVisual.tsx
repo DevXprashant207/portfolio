@@ -1,120 +1,22 @@
 import type { Project } from '../data/site'
 
-/**
- * Diagrams, not screenshots. A fake UI mock is worse than no image — a founder
- * can tell, and it makes everything next to it suspect. These describe the shape
- * of the system instead.
- */
+type Visual=Project['visual']
+const gold='#e0a96d';const line='rgba(238,239,242,.34)';const faint='rgba(238,239,242,.12)'
 
-const L = 'rgba(255,255,255,0.14)'
-const T = 'rgba(236,236,238,0.55)'
-const A = '#e0a96d'
-const mono = { fontFamily: 'JetBrains Mono, monospace', fontSize: 8, letterSpacing: '0.12em' }
-
-function Frame({ children, label }: { children: React.ReactNode; label: string }) {
-  return (
-    <figure className="relative border border-line bg-white/[0.015] p-5">
-      <figcaption className="eyebrow mb-4 block">{label}</figcaption>
-      {children}
-    </figure>
-  )
+function ArtShell({children,label}:{children:React.ReactNode;label:string}){
+  return <figure className="project-art relative h-full min-h-[230px] overflow-hidden bg-[#0c0d10] text-[#ececee]"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true"><rect width="640" height="360" fill="rgba(224,169,109,.035)"/><path d="M0 300h640M0 60h640" stroke="rgba(255,255,255,.035)"/><path d="M80 0v360M560 0v360" stroke="rgba(255,255,255,.035)"/></svg>{children}<figcaption className="absolute bottom-3 left-4 z-10 font-mono text-[8px] tracking-[.16em] text-white/50">ILLUSTRATIVE STUDY <span className="mx-2 text-accent/70">/</span>{label}</figcaption></figure>
 }
 
-function Marketplace() {
-  return (
-    <Frame label="Two journeys, one model">
-      <svg viewBox="0 0 320 220" className="w-full" role="img" aria-label="Diagram: student and tutor journeys sharing one data model, with an admin verification surface">
-        <rect x="4" y="8" width="140" height="46" fill="none" stroke={L} />
-        <text x="74" y="35" textAnchor="middle" fill={T} style={mono}>HIRE A TUTOR</text>
-        <rect x="176" y="8" width="140" height="46" fill="none" stroke={L} />
-        <text x="246" y="35" textAnchor="middle" fill={T} style={mono}>BECOME A TUTOR</text>
+function DevFlow(){return <ArtShell label="HUMAN-GUIDED AGENT WORKFLOWS"><svg viewBox="0 0 640 360" className="absolute inset-0 h-full w-full" role="img" aria-label="Illustration of requirements flowing through human review, agent orchestration, and verification"><g fill="none" stroke={line} strokeWidth="1.2"><path d="M104 112h100l44 52h112l52-66h124M104 252h100l44-52h112l52 66h124"/><path d="M320 76v48m0 112v48" strokeDasharray="3 6"/></g><g fill="#0d0f12" stroke={line}><path d="M78 91h116v42H78zM226 145h112v42H226zM422 91h140v42H422zM422 229h140v42H422z"/></g><path d="M226 145h112v42H226z" fill="rgba(224,169,109,.08)" stroke={gold}/><g fill="rgba(236,236,238,.76)" fontFamily="monospace" fontSize="9" letterSpacing="1.3"><text x="94" y="116">REQUIREMENT</text><text x="245" y="170" fill={gold}>HUMAN REVIEW</text><text x="445" y="116">AGENT QUEUE</text><text x="445" y="254">VERIFY RESULT</text><text x="78" y="70" fill={gold}>INPUT / SPECIFICATION</text><text x="422" y="303">OBSERVABLE EXECUTION</text></g><g fill={gold}><circle cx="204" cy="112" r="3"/><circle cx="394" cy="112" r="3"/><circle cx="394" cy="262" r="3"/><circle cx="320" cy="123" r="3"/></g><path d="M110 303h224" stroke={gold} strokeOpacity=".45" strokeDasharray="2 6"/><text x="110" y="321" fill="rgba(236,236,238,.4)" fontFamily="monospace" fontSize="8" letterSpacing="1.5">STATE · APPROVAL · RETRY · TRACE</text></svg></ArtShell>}
 
-        <rect x="4" y="92" width="312" height="44" fill="rgba(224,169,109,0.1)" stroke={A} />
-        <text x="160" y="119" textAnchor="middle" fill={A} style={mono}>SUBJECT · GRADE · PROFILE</text>
+function Booking(){return <ArtShell label="EVENT DISCOVERY & BOOKING"><svg viewBox="0 0 640 360" className="absolute inset-0 h-full w-full" role="img" aria-label="Illustration of event discovery, reservations, and ticket workflows"><path d="M86 80h198v207H86z" fill="#101216" stroke={line}/><path d="M104 100h162v86H104z" fill="rgba(224,169,109,.08)" stroke="rgba(224,169,109,.45)"/><path d="M126 162l32-36 25 24 18-16 41 40" fill="none" stroke={gold} strokeWidth="1.3"/><path d="M104 204h126m-126 16h94m-94 16h111" stroke={faint}/><text x="104" y="265" fill="rgba(236,236,238,.78)" fontFamily="monospace" fontSize="9" letterSpacing="1">DISCOVER / FILTER / BOOK</text><path d="M304 180h76" stroke={gold} strokeDasharray="3 6"/><path d="M371 174l10 6-10 6" fill="none" stroke={gold}/><g transform="translate(390 98) rotate(6 90 85)"><path d="M12 0h160v58a17 17 0 0 0 0 34v58H12V92a17 17 0 0 0 0-34z" fill="#15171b" stroke={gold} strokeOpacity=".75"/><path d="M138 14v118" stroke={line} strokeDasharray="3 5"/><text x="28" y="35" fill={gold} fontFamily="monospace" fontSize="9" letterSpacing="1.5">BOOKING</text><text x="28" y="62" fill="rgba(236,236,238,.8)" fontFamily="monospace" fontSize="8">EVENT ACCESS</text><text x="148" y="68" fill="rgba(236,236,238,.62)" fontFamily="monospace" fontSize="7" textAnchor="middle" transform="rotate(90 148 68)">RESERVATION</text></g><path d="M390 293h166" stroke={line}/><text x="390" y="314" fill="rgba(236,236,238,.42)" fontFamily="monospace" fontSize="8" letterSpacing="1.4">BOOKING · CANCELLATION · ADMIN</text></svg></ArtShell>}
 
-        <g stroke={L} fill="none">
-          <path d="M74 54 V92" />
-          <path d="M246 54 V92" />
-          <path d="M160 136 V166" />
-        </g>
+function Apstam(){return <ArtShell label="AEROSPACE PRODUCT SYSTEMS"><svg viewBox="0 0 640 360" className="absolute inset-0 h-full w-full" role="img" aria-label="Technical line illustration inspired by pneumatic, hydraulic, and electrical engineering"><g fill="none" stroke={line}><path d="M72 65h496M72 294h496M128 40v280M512 40v280" strokeDasharray="2 7"/><path d="M174 178h72l22-36h103l23 36h71M206 178v54h214v-54M242 142v-29h151v29M267 232v30m93-30v30" strokeWidth="1.4"/><circle cx="320" cy="178" r="57" stroke={gold} strokeOpacity=".85"/><circle cx="320" cy="178" r="30" strokeDasharray="3 6"/><path d="M320 121v114M263 178h114" stroke={faint}/><path d="M160 118h58v24h-58zM422 118h58v24h-58z" stroke={line}/><path d="M218 130h30m144 0h30" stroke={gold} strokeDasharray="3 4"/></g><g fill="rgba(236,236,238,.72)" fontFamily="monospace" fontSize="8" letterSpacing="1.5"><text x="72" y="52">ENGINEERING / PRODUCT CATALOG</text><text x="72" y="324">PNEUMATIC</text><text x="280" y="324">HYDRAULIC</text><text x="476" y="324">ELECTRICAL</text></g><path d="M320 78v30m-163 100h-34m354 0h34" stroke={gold} strokeOpacity=".6"/><rect x="312" y="70" width="16" height="8" fill={gold}/><circle cx="123" cy="178" r="3" fill={gold}/><circle cx="517" cy="178" r="3" fill={gold}/></svg></ArtShell>}
 
-        <rect x="4" y="166" width="150" height="42" fill="none" stroke={L} />
-        <text x="79" y="192" textAnchor="middle" fill={T} style={mono}>REQUESTS</text>
-        <rect x="166" y="166" width="150" height="42" fill="none" stroke={L} />
-        <text x="241" y="192" textAnchor="middle" fill={T} style={mono}>ADMIN · VERIFY</text>
-      </svg>
-    </Frame>
-  )
-}
+function Nebula(){return <ArtShell label="BUILD & PUBLISH FLOW"><svg viewBox="0 0 640 360" className="absolute inset-0 h-full w-full" role="img" aria-label="Illustration of repository intake, build processing, artifact storage, and static site publishing"><path d="M90 180h460" fill="none" stroke={line} strokeDasharray="2 8"/><path d="M135 180h110m110 0h110" fill="none" stroke={gold} strokeDasharray="4 7"/><g fill="#0e1014" stroke={line}><path d="M72 130l62-34 62 34v79l-62 34-62-34z"/><path d="M238 130l62-34 62 34v79l-62 34-62-34z"/><path d="M404 130l62-34 62 34v79l-62 34-62-34z"/></g><g fill="none" stroke={gold} strokeOpacity=".8"><path d="M111 165h45v31h-45zM277 154h44v43h-44zM443 160h45v36h-45z"/><path d="M111 165l22-12 23 12m121-11 22-12 22 12m121 6 22-13 23 13"/></g><g fill="rgba(236,236,238,.72)" fontFamily="monospace" fontSize="8" letterSpacing="1.4" textAnchor="middle"><text x="134" y="264">REPOSITORY</text><text x="300" y="264">BUILD</text><text x="466" y="264">ARTIFACT / URL</text></g><path d="M185 285h230" stroke={line}/><text x="300" y="307" textAnchor="middle" fill="rgba(236,236,238,.4)" fontFamily="monospace" fontSize="8" letterSpacing="1.4">STATUS TRACE · OBJECT STORAGE · STATIC DELIVERY</text></svg></ArtShell>}
 
-function Pipeline() {
-  const steps = ['REPO URL', 'CLONE', 'BUILD', 'S3', 'LIVE URL']
-  return (
-    <Frame label="Deploy pipeline">
-      <svg viewBox="0 0 320 230" className="w-full" role="img" aria-label="Diagram: repository URL cloned, built, uploaded to S3 and returned as a live URL, with deployment status held in Redis">
-        <style>{`
-          .march { stroke-dasharray: 4 6; animation: march 2s linear infinite }
-          @keyframes march { to { stroke-dashoffset: -20 } }
-          @media (prefers-reduced-motion: reduce) { .march { animation: none } }
-        `}</style>
+function Marketplace(){return <ArtShell label="TUTOR DISCOVERY & REQUESTS"><svg viewBox="0 0 640 360" className="absolute inset-0 h-full w-full" role="img" aria-label="Illustration of student and tutor journeys connected through shared profile and request records"><path d="M104 92l124 72m-124 104l124-74m184-30l124-72m-124 72l124 104" stroke={line}/><path d="M228 164h184" stroke={gold} strokeWidth="1.5"/><path d="M400 158l12 6-12 6" fill="none" stroke={gold}/><g fill="#101216" stroke={line}><path d="M74 60h94v64H74zM74 236h94v64H74zM472 60h94v64h-94zM472 236h94v64h-94z"/></g><path d="M220 125h200v78H220z" fill="rgba(224,169,109,.07)" stroke={gold}/><g fill="rgba(236,236,238,.74)" fontFamily="monospace" fontSize="8" textAnchor="middle" letterSpacing="1"><text x="121" y="94">STUDENT</text><text x="121" y="270">TUTOR</text><text x="519" y="94">DISCOVERY</text><text x="519" y="270">REQUEST</text><text x="320" y="158" fill={gold}>SHARED PROFILE</text><text x="320" y="177">SUBJECT · GRADE · LOCATION</text></g><path d="M228 164v-55m0 110v-55m184-55v55m0 55v-55" stroke={gold} strokeOpacity=".55" strokeDasharray="2 5"/></svg></ArtShell>}
 
-        {steps.map((s, i) => {
-          const accent = i === 0 || i === steps.length - 1
-          return (
-            <g key={s}>
-              <rect
-                x="4"
-                y={4 + i * 44}
-                width="200"
-                height="30"
-                fill={accent ? 'rgba(224,169,109,0.1)' : 'transparent'}
-                stroke={accent ? A : L}
-              />
-              <text x="18" y={23 + i * 44} fill={accent ? A : T} style={mono}>{s}</text>
-              {i < steps.length - 1 && (
-                <path className="march" d={`M104 ${34 + i * 44} V ${48 + i * 44}`} stroke={L} fill="none" />
-              )}
-            </g>
-          )
-        })}
+function Portal(){return <ArtShell label="REGISTRATION TO CERTIFICATE"><svg viewBox="0 0 640 360" className="absolute inset-0 h-full w-full" role="img" aria-label="Illustration of volunteer registration records supporting certificate generation and organizational content"><g fill="none" stroke={line}><path d="M86 100h165v68H86zM86 192h165v68H86zM389 146h165v68H389z"/><path d="M251 134h82v45h56m-138 91h82v-45h56"/></g><path d="M251 134h82v45h56m-138 91h82v-45h56" fill="none" stroke={gold} strokeDasharray="3 6"/><g fill="rgba(236,236,238,.7)" fontFamily="monospace" fontSize="8" letterSpacing="1.2"><text x="108" y="138">VOLUNTEER RECORD</text><text x="108" y="230">DONATION RECORD</text><text x="414" y="173">GENERATED PDF</text></g><path d="M439 184h64m-64 9h48m-48 9h55" stroke={gold} strokeOpacity=".65"/><path d="M328 179v45" stroke={gold} strokeWidth="1.5"/><path d="M320 217l8 8 8-8" fill="none" stroke={gold}/><text x="320" y="294" textAnchor="middle" fill="rgba(236,236,238,.4)" fontFamily="monospace" fontSize="8" letterSpacing="1.5">REGISTRATION · CONTENT · CERTIFICATES</text></svg></ArtShell>}
 
-        <rect x="232" y="70" width="84" height="86" fill="none" stroke={L} strokeDasharray="3 3" />
-        <text x="274" y="110" textAnchor="middle" fill={T} style={mono}>REDIS</text>
-        <text x="274" y="126" textAnchor="middle" fill={T} style={{ ...mono, fontSize: 7 }}>STATUS</text>
-        <path d="M204 113 H232" stroke={L} fill="none" />
-      </svg>
-    </Frame>
-  )
-}
-
-function Portal() {
-  return (
-    <Frame label="Record to certificate">
-      <svg viewBox="0 0 320 220" className="w-full" role="img" aria-label="Diagram: volunteer and blood donation registrations become records, which generate certificates automatically">
-        <rect x="4" y="8" width="150" height="44" fill="none" stroke={L} />
-        <text x="79" y="34" textAnchor="middle" fill={T} style={mono}>VOLUNTEER</text>
-        <rect x="166" y="8" width="150" height="44" fill="none" stroke={L} />
-        <text x="241" y="34" textAnchor="middle" fill={T} style={mono}>BLOOD DRIVE</text>
-
-        <g stroke={L} fill="none">
-          <path d="M79 52 V86" />
-          <path d="M241 52 V86" />
-        </g>
-
-        <rect x="4" y="86" width="312" height="44" fill="none" stroke={L} />
-        <text x="160" y="113" textAnchor="middle" fill={T} style={mono}>REGISTRATION RECORD</text>
-
-        <path d="M160 130 V162" stroke={A} fill="none" />
-        <rect x="60" y="162" width="200" height="46" fill="rgba(224,169,109,0.1)" stroke={A} />
-        <text x="160" y="182" textAnchor="middle" fill={A} style={mono}>CERTIFICATE</text>
-        <text x="160" y="197" textAnchor="middle" fill={T} style={{ ...mono, fontSize: 7 }}>GENERATED, NOT TYPED</text>
-      </svg>
-    </Frame>
-  )
-}
-
-export default function ProjectVisual({ visual }: { visual: Project['visual'] }) {
-  if (visual === 'marketplace') return <Marketplace />
-  if (visual === 'pipeline') return <Pipeline />
-  return <Portal />
-}
+export default function ProjectVisual({visual}:{visual:Visual}){switch(visual){case'devflow':return <DevFlow/>;case'booking':return <Booking/>;case'apstam':return <Apstam/>;case'nebula':return <Nebula/>;case'marketplace':return <Marketplace/>;case'portal':return <Portal/>}}

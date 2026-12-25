@@ -1,157 +1,28 @@
+import { lazy, Suspense } from 'react'
 import Cta from '../components/Cta'
-import { contact, testimonials, projects } from '../data/site'
+import Reveal from '../components/Reveal'
+import ResumeActions from '../components/ResumeActions'
 import PortraitCard from '../components/PortraitCard'
+import { contact } from '../data/site'
 
-const LINE_1 = 'Software your'
-const LINE_2 = 'business can'
-const LINE_3 = 'actually run on.'
-
-function Line({ text, delay }: { text: string; delay: number }) {
-  return (
-    <span className="block overflow-hidden pb-[0.08em]">
-      <span className="anim-line" style={{ animationDelay: `${delay}s` }}>
-        {/* the lit copy is a ::after from data-text, so the headline is not duplicated in the DOM */}
-        <span className="spot-host" data-text={text}>
-          {text}
-        </span>
-      </span>
-    </span>
-  )
-}
+const NeuralBackdrop = lazy(() => import('../three/NeuralBackdrop'))
 
 export default function Hero() {
-  return (
-    <section
-      id="top"
-      className="relative flex min-h-[100svh] flex-col justify-start overflow-hidden pt-28 pb-10 lg:justify-center lg:pt-24"
-    >
-      {/* single soft vignette — the only gradient on the site */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-70 transition-transform duration-300 ease-out"
-        style={{
-          background:
-            'radial-gradient(70% 55% at 72% 42%, rgba(224,169,109,0.07), transparent 70%)',
-          transform: 'translate3d(calc(var(--mx) * -18px), calc(var(--my) * -12px), 0)',
-        }}
-      />
-
-      <div className="shell relative grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-7">
-          <div className="anim-fade mb-7 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="eyebrow text-bone">Prashant Thakur</span>
-            <span className="hairline w-8" />
-            <span className="eyebrow">Software Developer</span>
-          </div>
-
-          <h1 className="t-hero font-display">
-            <Line text={LINE_1} delay={0.06} />
-            <Line text={LINE_2} delay={0.14} />
-            <span className="block text-muted">
-              <Line text={LINE_3} delay={0.22} />
-            </span>
-          </h1>
-
-          <p className="anim-rise t-lead mt-6" style={{ animationDelay: '0.4s' }}>
-            I help startups and businesses turn ideas into production-ready software — web
-            applications, SaaS products, backend systems, APIs and integrations. Designed,
-            built and shipped end to end.
-          </p>
-
-          <div
-            className="anim-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-            style={{ animationDelay: '0.5s' }}
-          >
-            <Cta href="#contact" cursor="start">Start a project</Cta>
-            <Cta href="#work" variant="ghost" cursor="view work">
-              View selected work
-            </Cta>
-          </div>
-
-          {/* Proof, before the fold. A stranger should not have to scroll for it. */}
-          {testimonials[0] && (
-            <a
-              href="#working"
-              className="anim-rise group mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]"
-              style={{ animationDelay: '0.62s' }}
-            >
-              <span aria-hidden className="shrink-0 tracking-[0.1em] text-accent">
-                ★★★★★
-              </span>
-              <span className="text-bone">“Would work with him again.”</span>
-              <span className="text-muted">
-                {testimonials[0].name}, {testimonials[0].role}
-              </span>
-            </a>
-          )}
-        </div>
-
-        {/* One object in this column, not two: the photo, framed as a plate. */}
-        <div
-          className="lg:col-span-5 lg:justify-self-center"
-          style={{ transform: 'translate3d(calc(var(--mx) * 7px), calc(var(--my) * 5px), 0)' }}
-        >
-          <PortraitCard />
-        </div>
+  return <section id="top" className="relative isolate flex min-h-[min(860px,100svh)] flex-col justify-center overflow-hidden border-b border-line pb-12 pt-24 md:pb-16 md:pt-28">
+    <Suspense fallback={<div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgba(224,169,109,.1),transparent_48%)]" />}><NeuralBackdrop /></Suspense>
+    <div className="shell relative z-10 grid flex-1 items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,.75fr)] lg:gap-16">
+      <div className="max-w-[760px]">
+        <Reveal delay={0.02}><div className="mb-7 flex flex-wrap items-center gap-3"><span className="eyebrow text-accent">Software engineer · Applied AI</span><span className="h-px w-8 bg-accent/50" /><span className="num text-[10px] text-muted">BASED IN INDIA</span></div></Reveal>
+        <Reveal delay={0.08}><h1 className="font-display text-[clamp(2.8rem,7.1vw,6.1rem)] leading-[.88] tracking-[-.07em]">Prashant<br /><span className="text-bone">Thakur<span className="text-accent">.</span></span></h1></Reveal>
+        <Reveal delay={0.16}><p className="mt-8 max-w-[54ch] font-display text-[clamp(1.2rem,2.25vw,1.8rem)] leading-[1.3] tracking-[-.035em]">Building <span className="text-accent">agentic AI</span>, resilient backend systems, and products made for real work.</p></Reveal>
+        <Reveal delay={0.22}><p className="mt-4 max-w-[59ch] text-[14px] leading-[1.8] text-muted md:text-[15px]">Currently building DevFlow AI and working across backend engineering, full-stack products, cloud infrastructure, and AI integrations.</p></Reveal>
+        <Reveal delay={0.28}><div className="mt-7 flex flex-wrap items-center gap-3"><Cta href="#projects">Explore selected work <span aria-hidden>↘</span></Cta><ResumeActions /></div></Reveal>
+        <Reveal delay={0.34}><div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-[11px] text-muted"><span className="inline-flex items-center gap-2"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/50 motion-reduce:animate-none" /><span className="relative h-2 w-2 rounded-full bg-emerald-400" /></span>{contact.availability}</span><a href={contact.github} target="_blank" rel="noreferrer noopener" className="transition-colors hover:text-accent">GitHub ↗</a><a href={contact.linkedin} target="_blank" rel="noreferrer noopener" className="transition-colors hover:text-accent">LinkedIn ↗</a><a href={contact.medium} target="_blank" rel="noreferrer noopener" className="transition-colors hover:text-accent">Writing ↗</a></div></Reveal>
       </div>
-
-      {/* Trust strip: availability, location, socials — the things a founder scans for */}
-      <div className="anim-fade shell relative mt-10 lg:mt-8" style={{ animationDelay: '0.7s' }}>
-        <div className="hairline mb-5" />
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span className="flex items-center gap-2.5 text-[12.5px] text-bone">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-              </span>
-              {contact.availability}
-            </span>
-            <span className="hidden items-center gap-2 text-[12.5px] text-muted sm:flex">
-              Live:
-              {projects
-                .filter((p) => p.client)
-                .map((p) => (
-                  <a
-                    key={p.slug}
-                    href={p.link?.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="text-bone transition-colors hover:text-accent"
-                  >
-                    {p.link?.label}
-                  </a>
-                ))}
-            </span>
-          </div>
-          <div className="flex items-center gap-6">
-            <a
-              href={contact.github}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-[12.5px] text-muted transition-colors hover:text-bone"
-            >
-              GitHub
-            </a>
-            <a
-              href={contact.linkedin}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-[12.5px] text-muted transition-colors hover:text-bone"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={contact.x}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-[12.5px] text-muted transition-colors hover:text-bone"
-            >
-              X
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
+      <Reveal delay={0.18} className="mx-auto w-full max-w-[360px] lg:max-w-[430px]"><PortraitCard /></Reveal>
+    </div>
+    <div className="shell relative z-10 mt-10 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-line pt-5 sm:grid-cols-4">
+      {[['01','Applied AI'],['02','Backend systems'],['03','Product engineering'],['04','Cloud & reliability']].map(([n,label],i)=><Reveal key={n} delay={.32+i*.04}><div className="flex items-center gap-3"><span className="num text-[9px] text-accent">{n}</span><span className="text-[11px] text-muted">{label}</span></div></Reveal>)}
+    </div>
+  </section>
 }

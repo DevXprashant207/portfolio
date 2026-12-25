@@ -1,0 +1,24 @@
+import Reveal from '../components/Reveal'
+import SectionHeading from '../components/SectionHeading'
+import { projects, stack } from '../data/site'
+
+const logo:Record<string,string>={Go:'go',TypeScript:'typescript',JavaScript:'javascript',Python:'python','C++':'cplusplus',React:'react','Next.js':'nextdotjs',Vite:'vite','Tailwind CSS':'tailwindcss','Node.js':'nodedotjs',Express:'express',PostgreSQL:'postgresql',MySQL:'mysql',Redis:'redis',Prisma:'prisma',Docker:'docker',Nginx:'nginx',Linux:'linux','GitHub Actions':'githubactions',Jest:'jest','Google Cloud':'googlecloud',Terraform:'terraform'}
+const short:Record<string,string>={AWS:'aws',EC2:'EC2',SSM:'>_', 'REST APIs':'API','LLM APIs':'LLM','AI agents':'AI','Tool calling':'↗',MCP:'MCP','Agent orchestration':'AG','Workflow automation':'WF',Supertest:'ST','Test-driven development':'TDD','Integration testing':'INT','Automated verification':'✓','AI evaluation frameworks':'EVAL','Advanced agent orchestration':'OR','Secure agent execution infrastructure':'SEC'}
+const stages={'hands-on':{label:'HANDS-ON',className:'text-bone'},building:{label:'BUILDING',className:'text-accent'},exploring:{label:'EXPLORING',className:'text-muted'}} as const
+
+function Skill({name,stage}:{name:string;stage:keyof typeof stages}){
+  const related=projects.filter((project)=>project.stack.includes(name))
+  const slug=logo[name]
+  const content=<><span aria-hidden="true" className={`tech-logo-mark ${slug?'is-logo':''} ${stage==='exploring'?'is-muted':''}`}>{slug?<svg viewBox="0 0 24 24" focusable="false"><use href={`/tech/sprite.svg#${slug}`}/></svg>:short[name]||name.slice(0,2).toUpperCase()}</span><span className="min-w-0"><span className="block truncate text-[10px] text-bone">{name}</span>{related.length>0&&<span className="mt-0.5 hidden text-[8px] text-muted group-hover:block group-focus-visible:block">{related.map((item)=>item.title).join(' · ')}</span>}</span></>
+  const base=`group inline-flex min-h-10 items-center gap-2 border-b border-line px-1.5 py-1 text-left transition-[border-color,transform,color] hover:-translate-y-0.5 hover:border-accent focus-visible:border-accent ${stage==='exploring'?'opacity-75':''}`
+  return related.length?<a href={`#project-${related[0].slug}`} title={`Used in ${related.map((item)=>item.title).join(', ')}`} aria-label={`${name}. Used in ${related.map((item)=>item.title).join(', ')}.`} className={base}>{content}</a>:<span title={stage==='exploring'?'Currently exploring':'Technology in my stack'} className={base}>{content}</span>
+}
+
+export default function TechStack(){
+  return <section id="stack" className="section overflow-hidden"><div className="shell">
+    <SectionHeading index="02" eyebrow="Technical stack" title="The tools behind the systems." lead="Languages, platforms, and practices shown together. Follow a technology into selected work where it is part of the project stack." />
+    <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-line py-3"><span className="eyebrow mr-auto">Engineering ecosystem</span><span className="flex items-center gap-2 font-mono text-[8px] tracking-[.1em] text-bone"><i className="h-1.5 w-1.5 rounded-full bg-accent"/>HANDS-ON</span><span className="flex items-center gap-2 font-mono text-[8px] tracking-[.1em] text-accent"><i className="h-1.5 w-1.5 rounded-full bg-accent"/>BUILDING</span><span className="flex items-center gap-2 font-mono text-[8px] tracking-[.1em] text-muted"><i className="h-1.5 w-1.5 rounded-full border border-muted"/>EXPLORING</span></div>
+    <div className="relative grid gap-x-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">{stack.map((group,index)=><Reveal key={group.group} delay={(index%3)*.05} className="min-w-0"><article className="tech-group relative h-full border-t border-line pb-4 pt-4 sm:pb-5"><div className="mb-2 flex items-start justify-between gap-2"><div className="flex min-w-0 items-start gap-2.5"><span aria-hidden="true" className="tech-root mt-1 h-2 w-2 shrink-0 rounded-full border border-accent/70"/><div><p className="num text-[8px] tracking-[.12em] text-muted">NODE / {String(index+1).padStart(2,'0')}</p><h3 className="mt-1 font-display text-[15px] leading-tight tracking-[-.025em]">{group.group}</h3></div></div><span className={`num pt-0.5 text-[8px] tracking-[.1em] ${stages[group.stage].className}`}>{stages[group.stage].label}</span></div><div className="tech-branch ml-[3px] flex flex-wrap gap-x-2 gap-y-1 pl-3" style={{animationDelay:`${index*.42}s`}}>{group.items.map((name)=><Skill key={name} name={name} stage={group.stage}/>)}</div></article></Reveal>)}</div>
+    <p className="mt-2 max-w-[80ch] text-[9px] leading-relaxed text-muted">Exploring marks active learning areas. AI agent orchestration and workflow automation are presented as building experience, not as quantified proficiency.</p>
+  </div></section>
+}
